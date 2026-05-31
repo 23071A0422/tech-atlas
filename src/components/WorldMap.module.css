@@ -1,0 +1,512 @@
+.wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #020204;
+  overflow: hidden;
+}
+
+/* Twinkling Space Background Canvas */
+.starsBackground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.cssStar {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: twinkle var(--duration, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.nebulasBackground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cssNebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: 0.35;
+  mix-blend-mode: screen;
+  transform-origin: center;
+}
+
+.nebulaGold {
+  top: -10%;
+  left: 30%;
+  width: 45%;
+  height: 45%;
+  background: radial-gradient(circle, rgba(92, 62, 26, 0.45) 0%, transparent 80%);
+  animation: nebulaBreath 18s ease-in-out infinite alternate;
+}
+
+.nebulaPurple {
+  bottom: -15%;
+  left: 5%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(48, 21, 80, 0.5) 0%, transparent 80%);
+  animation: nebulaBreath 22s ease-in-out infinite alternate-reverse;
+}
+
+.nebulaTeal {
+  bottom: -15%;
+  right: 5%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(16, 75, 80, 0.5) 0%, transparent 80%);
+  animation: nebulaBreath 15s ease-in-out infinite alternate;
+}
+
+/* Twinkle & Breath Animations */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes nebulaBreath {
+  0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.35; }
+  50% { transform: scale(1.15) translate(-20px, 15px); opacity: 0.55; }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+/* Constellation lines */
+.constellationLine {
+  stroke-dasharray: 8 6;
+  opacity: 0.45;
+  transition: all 0.5s ease;
+}
+
+.constellationLineActive {
+  stroke-dasharray: 8 6;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+  animation: dashFlow 2s linear infinite;
+}
+
+.constellationLineGlow {
+  opacity: 0.25;
+  filter: blur(2px);
+  transition: all 0.5s ease;
+}
+
+.constellationLineGlowActive {
+  opacity: 0.75;
+  filter: blur(4px);
+  stroke-width: 4;
+}
+
+/* Stars */
+.starGroup {
+  cursor: pointer;
+  outline: none;
+}
+
+.sonarRing {
+  pointer-events: none;
+}
+
+.starCore {
+  transition: fill 0.25s ease, filter 0.25s ease;
+}
+
+.starGroup:hover .starCore {
+  fill: var(--accent-color);
+  filter: drop-shadow(0 0 16px var(--accent-color));
+}
+
+.runeText {
+  font-family: serif;
+  font-size: 14px;
+  font-weight: bold;
+  pointer-events: none;
+  user-select: none;
+  transition: fill 0.25s ease;
+}
+
+.starGroup:hover .runeText {
+  fill: #000000 !important;
+}
+
+/* HUD */
+.hud {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 50px;
+  background: rgba(4, 4, 8, 0.85);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 200;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hud::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+
+.hudLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hudRune {
+  color: var(--gold);
+  font-size: 18px;
+  animation: runeGlow 3s ease-in-out infinite;
+}
+
+.hudTitle {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.hudCenter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hudLabel {
+  font-family: var(--font-serif);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+}
+
+.progressBar {
+  width: 140px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.progressFill {
+  position: absolute;
+  top: 0; left: 0; height: 100%;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+  box-shadow: 0 0 10px var(--gold-glow);
+}
+
+.hudPct {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  color: var(--gold);
+  min-width: 32px;
+}
+
+.hudRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hudLink {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 4px 12px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+  transition: all 0.25s;
+  border-radius: 2px;
+}
+
+.hudLink:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201, 168, 76, 0.08);
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.2);
+}
+
+/* Map Dashboard Grid */
+.mapContainer {
+  flex: 1;
+  position: relative;
+  margin-top: 50px;
+  display: flex;
+  flex-direction: row;
+  padding: 24px;
+  gap: 24px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.svgWrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mapSvg {
+  width: 100%;
+  height: 100%;
+  max-width: 1400px;
+}
+
+/* Celestial Codex Sidebar Panel (Laptop/Desktop View) */
+.codexPanel {
+  width: 320px;
+  background: rgba(6, 6, 10, 0.82);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
+  box-shadow: 0 0 35px rgba(0,0,0,0.85), inset 0 0 25px rgba(201, 168, 76, 0.03);
+  backdrop-filter: blur(14px);
+  z-index: 10;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.codexHeader {
+  border-bottom: 1px dashed rgba(201, 168, 76, 0.25);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.codexTitle {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.codexBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.codexEmptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-dim);
+  padding: 20px;
+}
+
+.codexEmptyTitle {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  color: var(--gold);
+  margin-bottom: 8px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.codexActiveState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.codexRuneCircle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--accent);
+  margin: 0 auto 8px;
+  background: rgba(var(--accent-rgb), 0.05);
+  box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.2);
+  text-shadow: 0 0 8px var(--accent);
+}
+
+.codexName {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+.codexSub {
+  font-size: 10px;
+  color: var(--text-dim);
+  text-align: center;
+  margin-top: 4px;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+
+.codexLore {
+  font-family: var(--font-lore);
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.6;
+  text-align: justify;
+  margin-top: 10px;
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+}
+
+.codexStats {
+  margin-top: auto;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.codexCtaBtn {
+  margin-top: 16px;
+  background: transparent;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  padding: 10px 20px;
+  font-family: var(--font-serif);
+  font-size: 9px;
+  letter-spacing: 2px;
+  width: 100%;
+  text-align: center;
+  transition: all 0.25s ease;
+  clip-path: polygon(6px 0%, 100% 0%, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0% 100%, 0% 6px);
+}
+
+.codexCtaBtn:hover {
+  background: rgba(var(--accent-rgb), 0.12);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.35);
+}
+
+/* Hologram Tooltip (Mobile Viewport overlay) */
+.tooltip {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(6, 8, 12, 0.95) 0%, rgba(2, 4, 8, 0.98) 100%);
+  border: 1.5px solid var(--accent, var(--gold));
+  padding: 18px 24px;
+  min-width: 260px;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 0 35px rgba(0,0,0,0.85), 0 0 25px rgba(var(--accent-rgb, 201,168,76), 0.25);
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
+  backdrop-filter: blur(8px);
+  z-index: 50;
+  transition: border-color 0.3s ease;
+}
+
+.tooltip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(var(--accent-rgb, 201,168,76), 0.1) 0%, transparent 80%);
+  pointer-events: none;
+}
+
+.tooltipRune {
+  font-size: 24px;
+  color: var(--accent, var(--gold));
+  margin-bottom: 6px;
+  text-shadow: 0 0 10px var(--accent);
+}
+
+.tooltipName {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--accent, var(--gold));
+  margin-bottom: 6px;
+  text-shadow: 0 0 8px rgba(var(--accent-rgb, 201,168,76), 0.3);
+}
+
+.tooltipSub {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.tooltipNodes {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 8px;
+  margin-bottom: 6px;
+}
+
+.tooltipCta {
+  font-family: var(--font-serif);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent, var(--gold));
+  font-weight: 600;
+  text-shadow: 0 0 5px var(--accent);
+}
+
+@media (max-width: 768px) {
+  .hudTitle { display: none; }
+  .hudCenter { flex: 1; justify-content: center; }
+  
+  .mapContainer {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  .codexPanel {
+    display: none;
+  }
+  
+  .tooltip { 
+    bottom: auto;
+    top: 60px;
+    min-width: 90%; 
+    max-width: 95%;
+    padding: 12px 18px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+  }
+}

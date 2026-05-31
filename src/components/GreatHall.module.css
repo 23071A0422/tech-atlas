@@ -1,0 +1,125 @@
+.wrap {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: linear-gradient(180deg, #0e0a06 0%, #1a1008 100%);
+  overflow: hidden;
+}
+.fireGlow {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 50%;
+  background: radial-gradient(ellipse at 50% 100%, rgba(192,64,16,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.bannerLeft {
+  position: absolute; top: 50px; left: 0; width: 8px; height: calc(100% - 50px);
+  background: linear-gradient(180deg, transparent, rgba(201,168,76,0.15), transparent);
+}
+.bannerRight {
+  position: absolute; top: 50px; right: 0; width: 8px; height: calc(100% - 50px);
+  background: linear-gradient(180deg, transparent, rgba(201,168,76,0.15), transparent);
+}
+
+.header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 24px; flex-shrink: 0;
+}
+.backBtn {
+  background: transparent; border: 1px solid var(--border-gold);
+  color: var(--gold); font-family: var(--font-serif);
+  font-size: 10px; letter-spacing: 2px; padding: 6px 14px;
+  cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+}
+.backBtn:hover { background: rgba(201,168,76,0.08); }
+.headerTitle { }
+.zoneLabel { display: block; font-family: var(--font-serif); font-size: 9px; letter-spacing: 3px; color: var(--text-dim); margin-bottom: 3px; }
+.title { font-family: var(--font-serif); font-size: 24px; font-weight: 700; letter-spacing: 2px; color: var(--purple-rune); text-shadow: 0 0 30px rgba(184,69,255,0.3); }
+
+.goldBar { height: 1px; background: linear-gradient(90deg, transparent, var(--gold-dim), var(--gold), var(--gold-dim), transparent); flex-shrink: 0; margin: 0 24px; }
+
+.body {
+  flex: 1; overflow-y: auto;
+  display: grid; grid-template-columns: 240px 1fr; gap: 28px;
+  padding: 24px; align-items: start;
+}
+
+/* LEFT */
+.leftCol { display: flex; flex-direction: column; gap: 16px; }
+.portraitFrame {
+  border: 1px solid var(--gold-dim);
+  padding: 3px; position: relative;
+}
+.portraitFrame::before {
+  content: 'SUBJECT FILE'; position: absolute; top: -9px; left: 10px;
+  background: #0e0a06; font-family: var(--font-serif); font-size: 8px;
+  color: var(--gold); padding: 0 6px; letter-spacing: 2px;
+}
+.portrait {
+  width: 100%; aspect-ratio: 1;
+  background: linear-gradient(135deg, #2a1a0a 0%, #0e0a06 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-title); font-size: 40px; font-weight: 900;
+  color: var(--gold); text-shadow: 0 0 20px var(--gold-glow);
+  animation: float 5s ease-in-out infinite;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+}
+.portraitImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.2) contrast(1.1) brightness(0.95);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.portraitImg:hover {
+  filter: sepia(0) contrast(1.15) brightness(1.05);
+  transform: scale(1.05);
+}
+.portraitCaption {
+  text-align: center; padding: 8px 4px 4px;
+  font-family: var(--font-serif); font-size: 9px; letter-spacing: 1.5px;
+  color: var(--text-dim);
+}
+.levelBlock {
+  border: 1px solid var(--border); padding: 14px; background: rgba(0,0,0,0.3);
+  display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+}
+.levelWord { font-family: var(--font-serif); font-size: 9px; letter-spacing: 3px; color: var(--text-dim); }
+.levelNum { font-family: var(--font-title); font-size: 36px; font-weight: 900; color: var(--gold); line-height: 1; }
+.levelClass { font-family: var(--font-serif); font-size: 10px; letter-spacing: 1px; color: var(--parchment2); }
+.levelInstitute { font-size: 10px; color: var(--text-dim); }
+.locationBlock { display: flex; align-items: center; gap: 8px; }
+.locationIcon { color: var(--gold); }
+.locationText { font-family: var(--font-serif); font-size: 10px; color: var(--text-dim); letter-spacing: 0.5px; }
+
+/* RIGHT */
+.rightCol { display: flex; flex-direction: column; gap: 18px; overflow-y: auto; padding-bottom: 32px; }
+
+.statsBlock { display: flex; flex-direction: column; gap: 0; }
+.statsLabel { font-family: var(--font-serif); font-size: 9px; letter-spacing: 2.5px; color: var(--gold-dim); padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.statRow { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); gap: 12px; }
+.statKey { font-family: var(--font-serif); font-size: 9px; letter-spacing: 1.5px; color: var(--text-dim); flex-shrink: 0; }
+.statVal { font-size: 13px; font-weight: 600; text-align: right; color: var(--parchment); }
+
+.guildBlock { border: 1px solid var(--border); padding: 16px; background: rgba(0,0,0,0.2); display: flex; flex-direction: column; gap: 10px; }
+.guildTitle { display: flex; align-items: center; gap: 10px; font-family: var(--font-serif); font-size: 9px; letter-spacing: 2.5px; color: var(--gold-dim); }
+.guildLine { flex: 1; height: 1px; background: var(--border-gold); opacity: 0.4; }
+.guildFaction { font-family: var(--font-serif); font-size: 13px; font-weight: 600; color: var(--parchment); }
+.guildStats { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+.guildStats strong { color: var(--text); }
+.badgeGrid { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { font-family: var(--font-serif); font-size: 9px; letter-spacing: 1px; padding: 3px 10px; border: 1px solid var(--border); color: var(--text-dim); }
+.badgeGold { border-color: var(--gold-dim); color: var(--gold); }
+.attrs { font-size: 11px; color: var(--text-dim); line-height: 1.6; }
+.attrsLabel { font-family: var(--font-serif); font-size: 9px; color: var(--gold-dim); letter-spacing: 1px; }
+
+.trophyBlock { border: 1px solid var(--gold-dim); padding: 14px; background: rgba(0,0,0,0.2); }
+.trophyTitle { font-family: var(--font-serif); font-size: 9px; letter-spacing: 2.5px; color: var(--gold-dim); margin-bottom: 10px; }
+.trophyGrid { display: flex; flex-direction: column; gap: 6px; }
+.trophy { display: flex; align-items: center; gap: 10px; }
+.trophyIcon { font-size: 14px; }
+.trophyText { font-family: var(--font-serif); font-size: 12px; color: var(--parchment2); }
+
+@media (max-width: 768px) {
+  .body { grid-template-columns: 1fr; }
+  .leftCol { align-items: center; }
+  .portrait { width: 160px; height: 160px; }
+}

@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600&family=IM+Fell+English:ital@0;1&display=swap');
+
+:root {
+  /* Valhalla palette */
+  --gold:       #c9a84c;
+  --gold-bright:#f0d080;
+  --gold-dim:   #7a5f28;
+  --gold-glow:  rgba(201,168,76,0.45);
+  --bronze:     #a0733a;
+  --bronze-dim: #5c3e1a;
+
+  --stone:      #1a1812;
+  --stone2:     #211f18;
+  --stone3:     #2c2820;
+  --stone4:     #382e22;
+
+  --parchment:  #e8d8a8;
+  --parchment2: #d4bf88;
+  --parchment-dim: rgba(232,216,168,0.12);
+
+  --blood:      #8b1a1a;
+  --ember:      #c04010;
+  --ember-glow: rgba(192,64,16,0.4);
+
+  --cyan-rune:  #40c8d0;
+  --purple-rune:#9060d0;
+
+  --text:       #d8c8a0;
+  --text-dim:   #8a7a5a;
+  --text-muted: #4a4030;
+
+  --border:     #3a3020;
+  --border-gold:#6a5020;
+
+  --font-title: 'Cinzel Decorative', serif;
+  --font-serif: 'Cinzel', serif;
+  --font-body:  'Inter', sans-serif;
+  --font-lore:  'IM Fell English', serif;
+
+  --radius:     3px;
+  --trans:      0.25s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { width: 100%; height: 100%; overflow: hidden; }
+body {
+  background: var(--stone);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: var(--font-body); cursor: pointer; }
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Gold divider */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), var(--gold), var(--gold-dim), transparent);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--stone); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+@keyframes pulseGold {
+  0%,100% { box-shadow: 0 0 12px var(--gold-glow), 0 0 24px rgba(201,168,76,0.2); }
+  50% { box-shadow: 0 0 20px var(--gold-glow), 0 0 40px rgba(201,168,76,0.35); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes flicker {
+  0%,100% { opacity:1; } 40% { opacity:0.85; } 60% { opacity:0.95; }
+}
+@keyframes runeGlow {
+  0%,100% { filter: drop-shadow(0 0 6px var(--gold)); }
+  50% { filter: drop-shadow(0 0 14px var(--gold-bright)); }
+}
+@keyframes emberFloat {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity:0.9; }
+  100% { transform: translateY(-80px) translateX(20px) scale(0); opacity:0; }
+}
+
+@media (max-width: 768px) {
+  html,body,#root { overflow: auto; height: auto; }
+}
